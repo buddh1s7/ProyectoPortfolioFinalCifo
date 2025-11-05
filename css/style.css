@@ -1,9 +1,9 @@
 @charset "UTF-8";
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing: border-box;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 /* 1) Базовая типографика */
@@ -16,7 +16,8 @@ body {
 .container {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 0 16px; /* чтобы контент не прилипал к краям на мобильных */
+  padding: 0 16px;
+  /* чтобы контент не прилипал к краям на мобильных */
 }
 
 .header {
@@ -29,24 +30,25 @@ body {
   overflow: visible;
 }
 
-.header-inner{
-    display:flex;
-    align-items: center;
-    justify-content: space-between;
-    position: relative;
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
 }
 
 
 .logo {
-    font-weight:600;
-    font-size:24px;
-    letter-spacing: 0.02em;
-    font-family:Georgia, 'Times New Roman', Times, serif;
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: 0.02em;
+  font-family: Georgia, 'Times New Roman', Times, serif;
 }
 
 /* 6) Все ссылки на сайте */
 a {
-  cursor: pointer; /* ← можно добавить сюда */
+  cursor: pointer;
+  /* ← можно добавить сюда */
 }
 
 
@@ -78,52 +80,74 @@ a {
 
 /* Нижнее меню с соцсетями */
 .nav-bottom {
-  margin-top: 6px;
+  margin-top: 8px;
   display: flex;
-  gap: 16px;
-  font-size: 13px;       /* меньше, чем 15px в основном меню */
-  opacity: 0.7;
+  gap: 14px;
+  opacity: 0.8;
 }
 
 
 .nav-bottom a {
   color: #555;
-  font-weight: 400;       /* чуть тоньше */
-  font-size: 13px;        /* продублируем для надёжности */
-  transition: color 0.2s, opacity 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s, opacity 0.2s, transform 0.2s;
 }
 
 .nav-bottom a:hover {
-  color: #000;
+  color: #111;
   opacity: 1;
-  text-decoration: underline;
+  transform: scale(1.1);
+}
+
+
+
+.nav-bottom svg {
+  width: 18px;
+  height: 18px;
 }
 
 
 .burger {
   display: none;
-  width: 40px; height: 40px;
-  border: 1px solid #e5e7eb; border-radius: 10px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
   background: #fff;
 }
 
-.burger-box { display: inline-flex; flex-direction: column; gap: 6px; }
+.burger-box {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
 .burger-line {
-  display: block; width: 18px; height: 2px; background: #111;
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: #111;
 }
 
 /* Плавный скролл к якорям */
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 /* Базовые отступы секций */
 .section {
-  padding: 80px 0; /* вертикальные отступы */
-  border-top: 1px solid #e5e7eb; /* тонкая разделительная линия, как у референса */
+  padding: 80px 0;
+  /* вертикальные отступы */
+  border-top: 1px solid #e5e7eb;
+  /* тонкая разделительная линия, как у референса */
 }
 
 /* Чтобы якорь не прятался под фиксированной шапкой */
 :target {
-  scroll-margin-top: 80px; /* приблизительно высота шапки */
+  scroll-margin-top: 80px;
+  /* приблизительно высота шапки */
 }
 
 /* Заголовки секций */
@@ -132,54 +156,336 @@ html { scroll-behavior: smooth; }
   line-height: 1.2;
   margin-bottom: 16px;
 }
-.section p { color:#555; }
+
+.section p {
+  color: #555;
+}
 
 
 
+/* ===== Portfolio grid ===== */
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
 
+/* по умолчанию карточка занимает 4 колонки (3 в ряд) */
+.work-card {
+  grid-column: span 4;
+}
 
+.work-link {
+  display: block;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
 
+/* фиксируем соотношение сторон и не дёргаем верстку */
+.work-link img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  /* современно и просто */
+  object-fit: cover;
+  display: block;
+}
 
-@media (max-width: 768px) {
-  .burger { 
-    display: inline-flex; 
-    align-items: center; 
-    justify-content: center; 
-    position: relative; 
-    z-index: 1100; /* кнопка над остальным, но ниже самого меню мы поставим ещё больше */
-  }
+.work-meta {
+  padding: 14px 16px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
 
-  .nav {
-    position: absolute;
-    top: calc(100% + 8px);   /* сразу под .header-inner */
-    left: 0;
-    right: 0;
-    margin: 0 16px;          /* как у контейнера по краям */
-    background: #fff;
-    border: 1px solid #e5e7eb; 
-    border-radius: 12px;
-    padding: 12px;
-    display: none;
-    box-shadow: 0 10px 30px rgba(0,0,0,.06);
-    z-index: 1200;           /* ← меню выше кнопки/шапки */
-    pointer-events: auto;    /* на всякий случай */
-  }
+.work-meta h3 {
+  font-size: 16px;
+  line-height: 1.2;
+}
 
-  .nav ul { 
-    flex-direction: column; 
-    align-items: flex-start; 
-    gap: 10px; 
-  }
+.work-tag {
+  font-size: 12px;
+  color: #6b7280;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  padding: 4px 8px;
+}
 
-  .nav a{
-    display: block;          /* крупнее зона тапа */
-    width: 100%;
-    padding: 10px 12px;      /* чуть больше отступы для пальца */
-  }
-
-  .nav.is-open { display: block; }
+/* hover/фокус эффект */
+.work-link:hover,
+.work-link:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .06);
+  border-color: #d1d5db;
+  outline: none;
 }
 
 
 
 
+/* показываем контейнер отдельно от состояния анимации */
+.modal { position: fixed; inset: 0; display: none; }
+.modal.is-visible { display: block; }   /* <-- только это управляет display */
+
+.modal.is-open {
+  display: block;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .5);
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+.modal.is-open .modal-backdrop {
+  opacity: 1;
+}
+
+.modal-dialog {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -46%) scale(.98);
+  width: min(100% - 48px, 1120px);
+  /* шире */
+  max-height: 80vh;
+  /* ограничение по высоте экрана */
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .18);
+  overflow: hidden;
+  /* края чистые */
+  opacity: 0;
+  transition: transform .25s ease, opacity .25s ease;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  /* слева медиа, справа текст */
+  align-items: stretch;
+  transform: translate(-50%,-46%) scale(.96); /* чуть меньше в стартовом */
+  opacity: 0;
+  transition: transform .28s cubic-bezier(.2,.7,.2,1), opacity .25s ease-out;
+  will-change: transform, opacity;
+  
+  /* растягиваем обе колонки по высоте модалки */
+}
+
+.modal.is-open .modal-dialog {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+/* === Кнопка закрытия (крестик) === */
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  color: #444;
+  z-index: 10; /* поверх всего, но не мешает тегу */
+  transition: background 0.2s, transform 0.15s;
+}
+
+.modal-close:hover {
+  background: #f3f4f6;
+  transform: scale(1.05);
+}
+
+.modal-media {
+  margin: 0;
+  background: #fafafa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 10;
+  /* ключ! даёт приличную высоту */
+  min-height: 360px;
+  /* запас, если aspect-ratio не поддерживается */
+}
+
+.modal-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Текстовая колонка прокручивается, если слишком много текста */
+.modal-body {
+  padding: 20px;
+  overflow: auto;
+}
+
+/* === Заголовок и тег === */
+.modal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-bottom: 12px;
+  padding-right: 40px; /* отступ под крестик, чтобы не наезжал */
+}
+
+#project-title {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.modal-tag {
+  font-size: 13px;
+  color: #6b7280;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+#project-desc {
+  color: #444;
+  margin: 8px 0 16px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid #111;
+  background: #111;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.btn:hover {
+  filter: brightness(1.05);
+}
+
+.btn.btn-secondary {
+  background: #fff;
+  color: #111;
+  border-color: #e5e7eb;
+}
+
+.btn.btn-secondary:hover {
+  background: #f8f9fb;
+}
+
+/* Мобилка — картинка сверху, текст ниже */
+@media (max-width: 768px) {
+  .modal-dialog {
+    width: min(100% - 24px, 680px);
+    grid-template-columns: 1fr;
+    /* одна колонка */
+    max-height: 86vh;
+    /* чуть больше на мобилке */
+  }
+
+  .modal-body {
+    padding: 16px;
+  }
+}
+
+
+
+
+
+
+
+/* ===== адаптация ===== */
+@media (max-width: 1024px) {
+  .work-card {
+    grid-column: span 6;
+  }
+
+  /* 2 в ряд */
+}
+
+@media (max-width: 640px) {
+  .work-card {
+    grid-column: span 12;
+  }
+
+  /* 1 в ряд */
+  .work-grid {
+    gap: 16px;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .burger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1100;
+    /* кнопка над остальным, но ниже самого меню мы поставим ещё больше */
+  }
+
+  .nav {
+    position: absolute;
+    top: calc(100% + 8px);
+    /* сразу под .header-inner */
+    left: 0;
+    right: 0;
+    margin: 0 16px;
+    /* как у контейнера по краям */
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 12px;
+    display: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .06);
+    z-index: 1200;
+    /* ← меню выше кнопки/шапки */
+    pointer-events: auto;
+    /* на всякий случай */
+  }
+
+  .nav ul {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .nav a {
+    display: block;
+    /* крупнее зона тапа */
+    width: 100%;
+    padding: 10px 12px;
+    /* чуть больше отступы для пальца */
+  }
+
+  .nav a.is-active {
+    background: #111;
+    color: #fff;
+  }
+
+  .nav.is-open {
+    display: block;
+  }
+}
